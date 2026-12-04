@@ -1,0 +1,63 @@
+{% extends "base.html" %} {% block title %}Find donors | LifeLink{% endblock %} {% block content %}
+DONOR DIRECTORY
+
+Find a donor
+Search available donors by blood group and location.
+
+＋ Register as donor
+Blood group
+All groups
+City
+{{ city }}
+Search donors
+{{ pagination.total }} available donor{{ '' if pagination.total == 1 else 's' }}
+{% if pagination.total %}
+Showing {{ pagination.first }}–{{ pagination.last }} of {{ pagination.total }}
+
+{% endif %}
+{% if donors %}
+{% for donor in donors %}
+{{ donor.blood_group }}
+{{ donor.name }}
+{{ donor.city }}
+
+Contact donor ↗
+{% if donor.latitude is not none and donor.longitude is not none %}
+View donor location ↗
+{% else %}
+Location not shared
+{% endif %}
+{% endfor %}
+{% if pagination.pages > 1 %}
+{% if pagination.has_prev %}
+Previous
+{% endif %} {% for page_number in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=1) %} {% if page_number %} {% if page_number == pagination.page %}
+{{ page_number }}
+{% else %}
+{{ page_number }}
+{% endif %} {% else %}
+…
+{% endif %} {% endfor %} {% if pagination.has_next %}
+Next
+{% endif %}
+{% endif %} {% else %}
+No donors match those filters yet.
+
+{% endif %}
+Donor details are shown to signed-in staff. Use fictional information for demonstrations.
+{% endif %}
+Donor details are shown to signed-in staff. Use fictiona
+Donor details are shown to signed-in staff. Use fictional information for demonstrations.
+{% if donor.latitude is not none and donor.longitude is not none %}
+  <a
+    href="https://www.google.com/maps/search/?api=1&query={{ donor.latitude }},{{ donor.longitude }}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View shared location on Google Maps
+  </a>
+{% else %}
+  <p>Location not shared</p>
+{% endif %}
+
+{% endblock %}

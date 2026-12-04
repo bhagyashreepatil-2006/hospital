@@ -1,0 +1,19 @@
+{% extends "base.html" %} {% block title %}Donor map | LifeLink{% endblock %} {% block head_extra %} {% endblock %} {% block content %}
+STAFF ONLY · OPTED-IN LOCATIONS
+
+Donor location map
+Filter available donors by blood group and city. Routes with high traffic delay are filtered out; the shortest qualifying road route appears first.
+
+Donor list
+Blood group
+All groups
+Registered city (exact)
+{{ city }}
+Search map
+{{ donors|length }} matching shared donor location{{ '' if donors|length == 1 else 's' }}
+Find shortest routes without heavy delay
+Choose “Find shortest routes” to check road alternatives using current traffic estimates. Donors must separately agree to routing estimates.
+
+City search matches the donor’s registered city exactly. A pin shows the GPS coordinates the donor last shared, so the pin can be in a different city if that location was shared elsewhere or is outdated. The donor can update it from My donor profile. Routes with more than {{ max_delay_percent }}% estimated delay are filtered out; remaining routes are sorted by road distance. Traffic can change, so no route is guaranteed traffic-free. Up to {{ max_route_donors }} matching donors can be checked per search. Use fictional data in this project demo.
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block title %}Dashboard | LifeLink{% endblock %} {% block content %}
+NETWORK OVERVIEW
+
+Dashboard
+A live snapshot of your local blood support network.
+
+{% if session.get('staff_authenticated') %}
+Load sample data
+{% endif %}
+＋ New request
+Registered donors
+{{ donor_count }}
+in this network
+Open requests
+{{ open_requests }}
+awaiting a match
+Available units
+{{ available_units }}
+unexpired inventory
+ATTENTION
+
+Expiry watch
+Next 7 days
+{% if expiring %}
+{% for batch in expiring %} {% endfor %}
+Blood group	Units	Expires	Batch
+{{ batch.blood_group }}	{{ batch.units }}	{{ batch.expiry_date.strftime('%d %b %Y') }}	#{{ batch.id }}
+{% else %}
+✓   No batches expiring within seven days.
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title %}Inventory | LifeLink{% endblock %} {% block content %}
+BLOOD BANK OPERATIONS
+
+Inventory
+Track available stock by batch and monitor expiry dates.
+
+{% for group in groups %}
+{{ group }}
+{{ totals[group] }}
+available units
+{% endfor %}
+STOCK REGISTER
+
+Inventory batches
+{% if batches %}
+{% for b in batches %} {% endfor %}
+Batch	Group	Units	Collected	Expires	Status	
+#{{ b.id }}	{{ b.blood_group }}	{{ b.units }}	{{ b.collection_date.strftime('%d %b %Y') }}	{% if b.expiry_date < today and b.status == 'Available' %}Expired · {% endif %} {{ b.expiry_date.strftime('%d %b %Y') }} {% if b.expiry_date < today and b.status == 'Available' %}{% endif %}	{{ 'Expired' if b.status == 'Available' and b.expiry_date < today else b.status }}	{% if b.status == 'Available' %}
+Discard
+{% endif %}
+{% else %}
+No inventory batches have been added.
+{% endif %}
+NEW BATCH
+
+Add stock
+Blood group
+Choose group
+Number of units
+Collection date
+dd-mm-yyyy
+Expiry date
+dd-mm-yyyy
+Add inventory batch
+{% endblock %}

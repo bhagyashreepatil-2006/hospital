@@ -1,0 +1,13 @@
+♥ LifeLink
+Dashboard{% if session.get('staff_authenticated') %}Find donorsRequestsInventory{% elif session.get('donor_id') %}My donor profile{% else %}Register as donorDonor sign in{% endif %}
+{% if session.get('staff_authenticated') %}
+Staff sign out
+{% elif session.get('donor_id') %}
+Donor sign out
+{% else %}Staff sign in{% endif %}Emergency request
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+{% for category, message in messages %}
+{{ message }}
+{% endfor %}
+{% endif %}{% endwith %} {% block content %}{% endblock %}
+LifeLink · Student project prototype · Use fictional data for demonstrations

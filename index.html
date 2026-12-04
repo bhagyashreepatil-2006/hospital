@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block title %}LifeLink | Blood, when it matters{% endblock %} {% block content %}
+CONNECTED CARE · QUICKER RESPONSE
+
+Every drop has
+a destination.
+Bring donors, urgent requests, and blood-bank stock together in one clear view.
+
+Request blood →
+Become a donor
+{% if session.get('staff_authenticated') %}
+＋ Load fictional sample data
+{% endif %}
+♥
+Response network ONLINELocal people.
+Life-changing help.
+＋
+Need blood urgently?
+Post a request for the local network.
+
+↗
+▤
+Blood-bank staff
+Sign in to manage requests and inventory.
+
+↗
+A SIMPLE WAY TO HELP
+
+One network. Three ways to make a difference.
+01
+Find nearby donors
+Filter available donors by blood group and city.
+
+02
+Coordinate requests
+Keep urgent needs visible with a clear request status.
+
+03
+Watch every batch
+See stock levels and flag batches nearing expiry.
+
+{% endblock %}

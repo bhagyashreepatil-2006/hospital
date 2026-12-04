@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block title %}My donor profile | LifeLink{% endblock %} {% block content %}
+PRIVATE DONOR ACCOUNT
+
+My profile
+Only your signed-in donor account can edit these details.
+
+{{ donor.blood_group }}
+{{ donor.name }}
+{{ donor.city }}
+
+{{ donor.email }}
+
+{{ 'Available to be contacted' if donor.available else 'Not currently available' }}
+Edit your details
+Full name
+{{ donor.name }}
+Blood group
+{{ group }}
+City
+{{ donor.city }}
+Phone number
+{{ donor.phone }}
+I am currently available to be contacted
+Location sharing
+{% if donor.latitude is not none and donor.longitude is not none %} A location is saved and visible to authorized staff. {% else %} No location is saved. Sharing is optional. {% endif %}
+
+Share my current location
+I agree that staff may send my shared coordinates to Google Routes to calculate road distance and traffic estimates. This is optional.
+{% if donor.latitude is not none and donor.longitude is not none %} Remove saved location {% endif %}
+Save changes
+{% endblock %}

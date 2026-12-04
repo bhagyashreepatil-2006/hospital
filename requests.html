@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block title %}Blood requests | LifeLink{% endblock %} {% block content %}
+COORDINATION BOARD
+
+Blood requests
+Track urgent needs and see available donors with the same blood group and city.
+
+＋ Post request
+{% for item in requests %}
+{{ item.blood_group }}
+{{ item.patient_name }}
+{{ item.status }}
+{{ item.units }} unit{{ 's' if item.units != 1 }} · {{ item.hospital }}, {{ item.city }}
+
+{{ item.urgency }} · {{ item.created_at.strftime('%d %b %Y') }} · Contact: {{ item.contact }}
+
+Potential donor matches {% if donor_matches[item.id] %}
+{% for donor in donor_matches[item.id] %}
+{{ donor.name }} · {{ donor.blood_group }} · {{ donor.city }}
+Contact
+{% endfor %}
+{% else %}
+No available donors found with both this blood group and city.
+
+{% endif %}
+
+{{ status }}
+Update
+{% else %}
+No requests yet
+New requests will appear here.
+
+{% endfor %}
+{% endblock %}
